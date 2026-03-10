@@ -1,0 +1,1492 @@
+/* ============================================
+   PORTFOLIO WEBSITE - CUSTOM STYLES
+   ============================================
+   
+   This CSS file contains:
+   - Custom CSS variables
+   - Glassmorphism effects
+   - Animations (fade-in, slide-in, blob, etc.)
+   - Component styles (cards, buttons, etc.)
+   - Utility classes
+   - Responsive adjustments
+   
+   Author: Your Name
+   Date: 2024
+   
+   HOW TO EDIT:
+   - Look for comments marked with "EDIT" to customize
+   - Colors can be changed in the :root section
+   - Animation timings can be adjusted
+   
+============================================ */
+
+/* ============================================
+   CSS VARIABLES (EDIT THESE TO CHANGE COLORS)
+============================================ */
+:root {
+    /* Primary Colors - You can change these */
+    --primary-blue: #3b82f6;
+    --primary-purple: #8b5cf6;
+    --primary-pink: #ec4899;
+    
+    /* Gradient Colors */
+    --gradient-primary: linear-gradient(135deg, var(--primary-blue), var(--primary-purple), var(--primary-pink));
+    --gradient-secondary: linear-gradient(135deg, #667eea, #764ba2);
+    
+    /* Glass Effect */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    
+    /* Animation Timings */
+    --transition-fast: 0.2s;
+    --transition-normal: 0.3s;
+    --transition-slow: 0.5s;
+}
+
+/* Dark mode glass effect */
+.dark {
+    --glass-bg: rgba(31, 41, 55, 0.7);
+    --glass-border: rgba(75, 85, 99, 0.3);
+}
+
+/* ============================================
+   BASE STYLES
+============================================ */
+
+/* Smooth scrolling for the entire page */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom selection color */
+::selection {
+    background: var(--primary-purple);
+    color: white;
+}
+
+/* Hide scrollbar but allow scrolling (optional) */
+body::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    border-radius: 10px;
+}
+
+.dark body::-webkit-scrollbar-track {
+    background: #1f2937;
+}
+
+/* ============================================
+   NAVIGATION STYLES
+============================================ */
+
+/* Desktop navigation links */
+.nav-link {
+    position: relative;
+    padding: 0.5rem 0;
+    color: #4b5563;
+    font-weight: 500;
+    transition: color var(--transition-normal);
+}
+
+.dark .nav-link {
+    color: #9ca3af;
+}
+
+.nav-link:hover {
+    color: var(--primary-purple);
+}
+
+/* Underline animation on hover */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transition: width var(--transition-normal);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Mobile navigation links */
+.mobile-nav-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: #4b5563;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    transition: all var(--transition-normal);
+}
+
+.dark .mobile-nav-link {
+    color: #9ca3af;
+}
+
+.mobile-nav-link:hover {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+    color: var(--primary-purple);
+    padding-left: 1.5rem;
+}
+
+/* ============================================
+   GLASSMORPHISM CARD EFFECT
+============================================ */
+
+/* Main glass card style - used throughout the site */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================
+   BUTTON STYLES
+============================================ */
+
+/* Gradient button style */
+.gradient-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 2rem;
+    background: var(--gradient-primary);
+    color: white;
+    font-weight: 600;
+    border-radius: 9999px;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    transition: all var(--transition-normal);
+}
+
+.gradient-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
+}
+
+.gradient-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Outline button style */
+.outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 2rem;
+    background: transparent;
+    color: var(--primary-purple);
+    font-weight: 600;
+    border: 2px solid var(--primary-purple);
+    border-radius: 9999px;
+    transition: all var(--transition-normal);
+}
+
+.outline-btn:hover {
+    background: var(--primary-purple);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+}
+
+/* ============================================
+   SECTION TITLE STYLES
+============================================ */
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    font-size: 1.125rem;
+    color: #6b7280;
+}
+
+.dark .section-subtitle {
+    color: #9ca3af;
+}
+
+/* ============================================
+   HERO SECTION STYLES
+============================================ */
+
+/* Typing cursor animation */
+.typing-cursor {
+    animation: blink 1s infinite;
+    color: var(--primary-purple);
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* ============================================
+   FLOATING SOCIAL BUTTONS
+============================================ */
+
+.floating-social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    color: white;
+    border-radius: 50%;
+    transition: all var(--transition-normal);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.floating-social-btn:hover {
+    transform: scale(1.1) translateX(5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   ABOUT SECTION - DETAIL ITEMS
+============================================ */
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    background: rgba(139, 92, 246, 0.05);
+    border-radius: 0.5rem;
+    transition: all var(--transition-normal);
+}
+
+.detail-item:hover {
+    background: rgba(139, 92, 246, 0.1);
+    transform: translateX(5px);
+}
+
+/* ============================================
+   VILLAGE SECTION - CARD STYLES
+============================================ */
+
+.village-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all var(--transition-normal);
+}
+
+.village-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.village-card img {
+    transition: transform var(--transition-slow);
+}
+
+.village-card:hover img {
+    transform: scale(1.1);
+}
+
+/* ============================================
+   EDUCATION SECTION - TIMELINE STYLES
+============================================ */
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    width: 100%;
+}
+
+.timeline-content {
+    width: calc(50% - 2rem);
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 1.5rem;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+    z-index: 10;
+}
+
+.dark .timeline-dot {
+    border-color: #1f2937;
+}
+
+.timeline-card {
+    position: relative;
+}
+
+/* Timeline card arrow - pointing to the line */
+.timeline-card::before {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    width: 0;
+    height: 0;
+    border: 10px solid transparent;
+}
+
+/* Responsive timeline for mobile */
+@media (max-width: 768px) {
+    .timeline-content {
+        width: calc(100% - 3rem);
+        margin-left: 3rem !important;
+        margin-right: 0 !important;
+    }
+    
+    .timeline-dot {
+        left: 0;
+        transform: translateX(0);
+    }
+    
+    .relative > .absolute.left-1\/2 {
+        left: 10px;
+    }
+}
+
+/* ============================================
+   SKILLS SECTION - PROGRESS BAR STYLES
+============================================ */
+
+.skill-item {
+    transition: transform var(--transition-normal);
+}
+
+.skill-item:hover {
+    transform: scale(1.02);
+}
+
+.skill-bar {
+    height: 10px;
+    background: rgba(139, 92, 246, 0.1);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    width: 0;
+    background: var(--progress-color);
+    border-radius: 9999px;
+    transition: width 1.5s ease-out;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+/* Animated state - applied when in view */
+.skill-progress.animated {
+    width: var(--progress-width);
+}
+
+/* ============================================
+   PROJECTS SECTION - CARD STYLES
+============================================ */
+
+.project-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all var(--transition-normal);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.project-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.project-image img {
+    transition: transform var(--transition-slow);
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.1);
+}
+
+/* Overlay with buttons */
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: white;
+    color: var(--primary-purple);
+    border-radius: 50%;
+    font-size: 1.25rem;
+    transition: all var(--transition-normal);
+    transform: translateY(20px);
+}
+
+.project-card:hover .project-btn {
+    transform: translateY(0);
+}
+
+.project-btn:hover {
+    background: var(--primary-purple);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Technology tags */
+.tech-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+    color: var(--primary-purple);
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 9999px;
+    transition: all var(--transition-normal);
+}
+
+.tech-tag:hover {
+    background: var(--primary-purple);
+    color: white;
+}
+
+/* ============================================
+   HOBBIES SECTION - CARD STYLES
+============================================ */
+
+.hobby-card {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all var(--transition-normal);
+}
+
+.hobby-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.hobby-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.75rem;
+    transition: transform var(--transition-normal);
+}
+
+.hobby-card:hover .hobby-icon {
+    transform: scale(1.1) rotate(10deg);
+}
+
+/* ============================================
+   GALLERY SECTION - MASONRY GRID
+============================================ */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all var(--transition-normal);
+}
+
+/* Different heights for masonry effect */
+.gallery-item:nth-child(1) { grid-row: span 2; }
+.gallery-item:nth-child(3) { grid-row: span 2; }
+.gallery-item:nth-child(6) { grid-row: span 2; }
+
+@media (max-width: 639px) {
+    .gallery-item:nth-child(n) {
+        grid-row: span 1;
+    }
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.gallery-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.3) 50%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.25rem;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-info h4 {
+    color: white;
+    font-weight: 600;
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+}
+
+.gallery-info p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.875rem;
+}
+
+.gallery-overlay > i {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    color: white;
+    font-size: 1.25rem;
+    background: rgba(255, 255, 255, 0.2);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    backdrop-filter: blur(5px);
+    transition: all var(--transition-normal);
+}
+
+.gallery-item:hover .gallery-overlay > i {
+    transform: scale(1.1);
+    background: rgba(139, 92, 246, 0.8);
+}
+
+/* ============================================
+   LIGHTBOX / MODAL STYLES
+============================================ */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-normal);
+}
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    color: white;
+    font-size: 2.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all var(--transition-normal);
+    z-index: 10;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(90deg);
+}
+
+.lightbox-content {
+    max-width: 90vw;
+    max-height: 85vh;
+    position: relative;
+    animation: lightboxZoomIn 0.3s ease-out;
+}
+
+@keyframes lightboxZoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-caption {
+    text-align: center;
+    padding: 1rem;
+    color: white;
+}
+
+.lightbox-caption h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.lightbox-caption p {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    transition: all var(--transition-normal);
+    backdrop-filter: blur(5px);
+}
+
+.lightbox-nav:hover {
+    background: var(--primary-purple);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-prev {
+    left: 1rem;
+}
+
+.lightbox-next {
+    right: 1rem;
+}
+
+/* Mobile adjustments for lightbox */
+@media (max-width: 768px) {
+    .lightbox-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .lightbox-prev {
+        left: 0.5rem;
+    }
+    
+    .lightbox-next {
+        right: 0.5rem;
+    }
+    
+    .lightbox-caption h4 {
+        font-size: 1.25rem;
+    }
+    
+    .lightbox-close {
+        top: 0.5rem;
+        right: 0.5rem;
+    }
+}
+
+/* Touch device gallery improvements */
+@media (hover: none) and (pointer: coarse) {
+    .gallery-overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+    }
+    
+    .gallery-overlay > i {
+        opacity: 0.7;
+    }
+}
+
+/* ============================================
+   LANGUAGES SECTION - STYLES
+============================================ */
+
+.language-card {
+    transition: all var(--transition-normal);
+}
+
+.language-card:hover {
+    transform: scale(1.02);
+}
+
+.language-badge {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 9999px;
+}
+
+/* ============================================
+   CONTACT SECTION - FORM STYLES
+============================================ */
+
+.contact-input {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    background: rgba(139, 92, 246, 0.05);
+    border: 2px solid transparent;
+    border-radius: 0.75rem;
+    color: #1f2937;
+    transition: all var(--transition-normal);
+}
+
+.dark .contact-input {
+    background: rgba(139, 92, 246, 0.1);
+    color: #f3f4f6;
+}
+
+.contact-input:focus {
+    outline: none;
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+}
+
+.contact-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Social link buttons */
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    color: white;
+    border-radius: 50%;
+    transition: all var(--transition-normal);
+}
+
+.social-link:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   FOOTER STYLES
+============================================ */
+
+.footer-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #9ca3af;
+    border-radius: 50%;
+    transition: all var(--transition-normal);
+}
+
+.footer-social-link:hover {
+    background: var(--gradient-primary);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* ============================================
+   BACK TO TOP BUTTON
+============================================ */
+
+#backToTop.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============================================
+   ANIMATIONS - KEYFRAMES
+============================================ */
+
+/* Blob animation for background shapes */
+@keyframes blob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+.animate-blob {
+    animation: blob 7s infinite;
+}
+
+/* Animation delays for blob shapes */
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+    animation-delay: 4s;
+}
+
+/* Slow spin animation for profile image ring */
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+}
+
+/* Fade in up animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Animation delays */
+.animation-delay-100 { animation-delay: 0.1s; }
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-300 { animation-delay: 0.3s; }
+.animation-delay-400 { animation-delay: 0.4s; }
+.animation-delay-500 { animation-delay: 0.5s; }
+.animation-delay-600 { animation-delay: 0.6s; }
+.animation-delay-700 { animation-delay: 0.7s; }
+
+/* Scroll animation - initially hidden */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Scroll animation - visible state */
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS - MOBILE FIRST
+   ============================================
+   Mobile users are priority! These styles make
+   the site super user-friendly on mobile devices.
+============================================ */
+
+/* Tablet adjustments */
+@media (max-width: 1024px) {
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    /* Better tablet card layout */
+    .glass-card {
+        padding: 1.5rem;
+    }
+}
+
+/* Mobile adjustments (768px and below) */
+@media (max-width: 768px) {
+    /* Larger base font for readability */
+    body {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    
+    .section-title {
+        font-size: 1.75rem;
+        line-height: 1.3;
+    }
+    
+    .section-subtitle {
+        font-size: 1rem;
+        padding: 0 1rem;
+    }
+    
+    /* Adjust hero text sizes */
+    #home h1 {
+        font-size: 2.25rem;
+        line-height: 1.2;
+    }
+    
+    /* Hide floating social buttons on mobile */
+    .floating-social-btn {
+        display: none;
+    }
+    
+    /* Better mobile navigation */
+    #navbar {
+        padding: 0.5rem 0;
+    }
+    
+    /* Mobile menu improvements */
+    .mobile-nav-link {
+        padding: 1rem 1.25rem;
+        font-size: 1.1rem;
+        border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+    }
+    
+    .mobile-nav-link:last-child {
+        border-bottom: none;
+    }
+    
+    /* Larger touch targets for mobile */
+    #mobileMenuBtn,
+    #themeToggle,
+    #langToggle {
+        min-width: 44px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Full width buttons on mobile */
+    .gradient-btn,
+    .outline-btn {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+        justify-content: center;
+    }
+    
+    /* Better mobile card spacing */
+    .glass-card {
+        padding: 1.25rem;
+        margin: 0 0.25rem;
+        border-radius: 1rem;
+    }
+    
+    /* Project cards - full width on mobile */
+    .project-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .project-overlay {
+        opacity: 1;
+        background: rgba(0, 0, 0, 0.5);
+    }
+    
+    .project-btn {
+        transform: translateY(0);
+        width: 45px;
+        height: 45px;
+    }
+    
+    /* Mobile skill bars */
+    .skill-item {
+        margin-bottom: 1rem;
+    }
+    
+    .skill-bar {
+        height: 12px;
+    }
+    
+    /* Mobile hobby cards - 2 columns */
+    .hobby-card {
+        padding: 1.25rem 0.75rem;
+    }
+    
+    .hobby-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 1.5rem;
+    }
+    
+    /* Mobile contact form */
+    .contact-input {
+        padding: 1rem;
+        font-size: 16px; /* Prevents iOS zoom on focus */
+    }
+    
+    /* Mobile social links */
+    .social-link {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+    }
+    
+    /* Back to top - better mobile position */
+    #backToTop {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+    }
+    
+    /* Timeline mobile adjustments */
+    .timeline-content {
+        width: calc(100% - 2.5rem) !important;
+        margin-left: 2.5rem !important;
+        margin-right: 0 !important;
+    }
+    
+    .timeline-dot {
+        left: 0 !important;
+        transform: translateX(0) !important;
+        width: 16px;
+        height: 16px;
+    }
+    
+    .timeline-card {
+        padding: 1rem;
+    }
+    
+    /* Detail items in about section */
+    .detail-item {
+        padding: 0.875rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Language cards */
+    .language-card {
+        padding: 1rem;
+    }
+    
+    /* Village cards */
+    .village-card {
+        margin-bottom: 1rem;
+    }
+    
+    /* Section spacing */
+    section {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+}
+
+/* Small mobile adjustments (480px and below) */
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    /* Even smaller hero text */
+    #home h1 {
+        font-size: 1.875rem;
+    }
+    
+    #home .text-xl {
+        font-size: 1rem;
+    }
+    
+    /* Profile image smaller on tiny screens */
+    #home .w-64 {
+        width: 200px;
+        height: 200px;
+    }
+    
+    /* Stack buttons vertically */
+    .gradient-btn,
+    .outline-btn {
+        padding: 0.875rem 1.25rem;
+        font-size: 0.9375rem;
+    }
+    
+    /* Smaller glass cards */
+    .glass-card {
+        padding: 1rem;
+        border-radius: 0.75rem;
+    }
+    
+    /* Hobby cards - single column friendly */
+    .hobby-card {
+        padding: 1rem 0.5rem;
+    }
+    
+    .hobby-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+    }
+    
+    .hobby-card h4 {
+        font-size: 0.875rem;
+    }
+    
+    .hobby-card p {
+        font-size: 0.75rem;
+    }
+    
+    /* Project card adjustments */
+    .project-card .p-6 {
+        padding: 1rem;
+    }
+    
+    .project-card h3 {
+        font-size: 1rem;
+    }
+    
+    /* Contact social links - wrap better */
+    .social-link {
+        width: 44px;
+        height: 44px;
+    }
+    
+    /* Footer adjustments */
+    footer {
+        padding: 2rem 0;
+    }
+    
+    .footer-social-link {
+        width: 38px;
+        height: 38px;
+    }
+    
+    /* Timeline for tiny screens */
+    .timeline-card .flex {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .timeline-card .w-12 {
+        margin: 0 auto 0.75rem;
+    }
+    
+    .timeline-card .mr-4 {
+        margin-right: 0;
+    }
+}
+
+/* Extra small devices (360px and below) */
+@media (max-width: 360px) {
+    #home h1 {
+        font-size: 1.625rem;
+    }
+    
+    .section-title {
+        font-size: 1.375rem;
+    }
+    
+    .glass-card {
+        padding: 0.875rem;
+    }
+    
+    .gradient-btn,
+    .outline-btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* ============================================
+   MOBILE TOUCH IMPROVEMENTS
+============================================ */
+
+/* Better tap highlighting */
+@media (hover: none) and (pointer: coarse) {
+    /* Mobile device detected */
+    
+    /* Remove hover effects that don't work well on touch */
+    .glass-card:hover {
+        transform: none;
+    }
+    
+    /* Add active states instead */
+    .glass-card:active {
+        transform: scale(0.98);
+        transition: transform 0.1s;
+    }
+    
+    .gradient-btn:active,
+    .outline-btn:active {
+        transform: scale(0.95);
+    }
+    
+    .project-card:hover {
+        transform: none;
+    }
+    
+    .project-card:active {
+        transform: scale(0.98);
+    }
+    
+    .hobby-card:hover {
+        transform: none;
+    }
+    
+    .hobby-card:active {
+        transform: scale(0.95);
+    }
+    
+    /* Always show project overlay on touch devices */
+    .project-overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+    }
+    
+    .project-btn {
+        transform: translateY(0);
+    }
+    
+    /* Larger tap targets */
+    a, button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* ============================================
+   MOBILE BOTTOM SOCIAL BAR
+============================================ */
+
+.mobile-social-bar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-social-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--glass-border);
+        padding: 0.5rem;
+        justify-content: space-around;
+        z-index: 40;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .mobile-social-bar a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem;
+        color: #6b7280;
+        font-size: 0.75rem;
+        transition: color 0.2s;
+        min-width: 60px;
+    }
+    
+    .dark .mobile-social-bar a {
+        color: #9ca3af;
+    }
+    
+    .mobile-social-bar a i {
+        font-size: 1.25rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .mobile-social-bar a:active {
+        color: var(--primary-purple);
+    }
+    
+    /* Adjust back to top position when social bar is visible */
+    #backToTop {
+        bottom: 80px;
+    }
+    
+    /* Add padding to footer for social bar */
+    footer {
+        padding-bottom: 5rem;
+    }
+}
+
+/* ============================================
+   MOBILE SCROLL SNAP (Optional smooth sections)
+============================================ */
+
+@media (max-width: 768px) {
+    /* Smooth section transitions on mobile */
+    html {
+        scroll-snap-type: y proximity;
+    }
+    
+    section {
+        scroll-snap-align: start;
+    }
+}
+
+/* ============================================
+   SAFE AREA INSETS (for notched phones)
+============================================ */
+
+@supports (padding: max(0px)) {
+    #navbar {
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    
+    .mobile-social-bar {
+        padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    
+    footer {
+        padding-bottom: max(3rem, calc(5rem + env(safe-area-inset-bottom)));
+    }
+}
+
+/* ============================================
+   PRINT STYLES (for printing CV)
+============================================ */
+
+@media print {
+    .floating-social-btn,
+    #backToTop,
+    #navbar,
+    .project-overlay,
+    .animate-blob {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .glass-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
+
+/* ============================================
+   UTILITY CLASSES
+============================================ */
+
+/* Gradient text utility */
+.gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Shadow utilities */
+.shadow-glow {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+}
+
+/* Transition utilities */
+.transition-smooth {
+    transition: all var(--transition-normal) ease;
+}
+
+/* ============================================
+   END OF STYLES
+============================================ */

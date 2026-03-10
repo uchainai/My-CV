@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#8b5cf6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Personal Portfolio - Online CV/Resume showcasing my skills, projects, and experience">
+    <title>My Portfolio - Online CV/Resume</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="font-poppins bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+    
+    <!-- ========================================
+         NAVIGATION BAR
+         - Responsive navbar with hamburger menu
+         - Theme and Language switchers
+    ======================================== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-lg transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <!-- Logo -->
+                <a href="#home" class="text-2xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                    AboutMe
+                </a>
+                
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#home" class="nav-link" data-en="Home" data-bn="হোম">Home</a>
+                    <a href="#about" class="nav-link" data-en="About" data-bn="সম্পর্কে">About</a>
+                    <a href="#village" class="nav-link" data-en="Village" data-bn="গ্রাম">Village</a>
+                    <a href="#education" class="nav-link" data-en="Education" data-bn="শিক্ষা">Education</a>
+                    <a href="#skills" class="nav-link" data-en="Skills" data-bn="দক্ষতা">Skills</a>
+                    <a href="#projects" class="nav-link" data-en="Projects" data-bn="প্রকল্প">Projects</a>
+                    <a href="#gallery" class="nav-link" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+                    <a href="#contact" class="nav-link" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+                </div>
+                
+                <!-- Right Side Controls -->
+                <div class="flex items-center space-x-3">
+                    
+                    <!-- Language Switcher -->
+                    <button id="langToggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" title="Toggle Language">
+                        <span class="text-sm font-medium">EN</span>
+                    </button>
+                    
+                    <!-- Theme Switcher -->
+                    <button id="themeToggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" title="Toggle Theme">
+                        <i class="fas fa-moon dark:hidden text-gray-600"></i>
+                        <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu - Enhanced for better UX -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t dark:border-gray-800 max-h-[80vh] overflow-y-auto">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#home" class="mobile-nav-link flex items-center" data-en="Home" data-bn="হোম">
+                    <i class="fas fa-home w-6 text-purple-600 mr-3"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#about" class="mobile-nav-link flex items-center" data-en="About" data-bn="সম্পর্কে">
+                    <i class="fas fa-user w-6 text-purple-600 mr-3"></i>
+                    <span>About</span>
+                </a>
+                <a href="#village" class="mobile-nav-link flex items-center" data-en="Village" data-bn="গ্রাম">
+                    <i class="fas fa-tree w-6 text-purple-600 mr-3"></i>
+                    <span>Village</span>
+                </a>
+                <a href="#education" class="mobile-nav-link flex items-center" data-en="Education" data-bn="শিক্ষা">
+                    <i class="fas fa-graduation-cap w-6 text-purple-600 mr-3"></i>
+                    <span>Education</span>
+                </a>
+                <a href="#skills" class="mobile-nav-link flex items-center" data-en="Skills" data-bn="দক্ষতা">
+                    <i class="fas fa-code w-6 text-purple-600 mr-3"></i>
+                    <span>Skills</span>
+                </a>
+                <a href="#projects" class="mobile-nav-link flex items-center" data-en="Projects" data-bn="প্রকল্প">
+                    <i class="fas fa-laptop-code w-6 text-purple-600 mr-3"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="#gallery" class="mobile-nav-link flex items-center" data-en="Gallery" data-bn="গ্যালারি">
+                    <i class="fas fa-images w-6 text-purple-600 mr-3"></i>
+                    <span>Gallery</span>
+                </a>
+                <a href="#hobbies" class="mobile-nav-link flex items-center" data-en="Hobbies" data-bn="শখ">
+                    <i class="fas fa-heart w-6 text-purple-600 mr-3"></i>
+                    <span>Hobbies</span>
+                </a>
+                <a href="#contact" class="mobile-nav-link flex items-center" data-en="Contact" data-bn="যোগাযোগ">
+                    <i class="fas fa-envelope w-6 text-purple-600 mr-3"></i>
+                    <span>Contact</span>
+                </a>
+                <!-- Quick Social Links in Mobile Menu -->
+                <div class="pt-4 pb-2 border-t dark:border-gray-700 mt-2">
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-3 px-3" data-en="Follow Me" data-bn="আমাকে অনুসরণ করুন">Follow Me</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="https://facebook.com" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-600 text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://github.com" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-700 text-white">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-sky-500 text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         FLOATING SOCIAL MEDIA BUTTONS
+         - Fixed position on left side
+         - Always visible for easy access
+    ======================================== -->
+    <div class="fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col space-y-3">
+        <a href="https://facebook.com" target="_blank" class="floating-social-btn bg-blue-600 hover:bg-blue-700">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://github.com/uchainai" target="_blank" class="floating-social-btn bg-gray-800 hover:bg-gray-900">
+            <i class="fab fa-github"></i>
+        </a>
+        <a href="https://linkedin.com" target="_blank" class="floating-social-btn bg-blue-700 hover:bg-blue-800">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://twitter.com" target="_blank" class="floating-social-btn bg-sky-500 hover:bg-sky-600">
+            <i class="fab fa-twitter"></i>
+        </a>
+    </div>
+
+    <!-- ========================================
+         SECTION 1: HOME / HERO SECTION
+         - Name, photo, introduction
+         - Typing animation
+         - CTA buttons
+    ======================================== -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+        
+        <!-- Animated Background Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-gray-900 dark:via-purple-900/20 dark:to-blue-900/20"></div>
+        
+        <!-- Floating Shapes for Decoration -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+        <div class="absolute top-40 right-10 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                
+                <!-- Left Side - Text Content -->
+                <div class="text-center lg:text-left lg:w-1/2 animate-fade-in-up">
+                    <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-2" data-en="Hello, I'm" data-bn="হ্যালো, আমি">Hello, I'm</p>
+                    
+                    <!-- Your Name - EDIT THIS -->
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-4">
+                        <span class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent" data-en="Uching Marma" data-bn="উচিং মারমা">
+                            Uching Marma
+                        </span>
+                    </h1>
+                    
+                    <!-- Typing Animation Text -->
+                    <div class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-6 h-8">
+                        <span data-en="I'm a " data-bn="আমি একজন ">I'm a </span>
+                        <span id="typingText" class="text-purple-600 dark:text-purple-400 font-semibold"></span>
+                        <span class="typing-cursor">|</span>
+                    </div>
+                    
+                    <!-- Short Introduction - EDIT THIS -->
+                    <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0" data-en="A passionate web developer and lifelong learner. I love creating beautiful and functional websites." data-bn="একজন উৎসাহী ওয়েব ডেভেলপার এবং আজীবন শিক্ষার্থী। আমি সুন্দর এবং কার্যকরী ওয়েবসাইট তৈরি করতে ভালোবাসি।">
+                        A passionate web developer and lifelong learner. I love creating beautiful and functional websites.
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="images/aigen.jpg" download="Uching_Marma_CV.png" class="gradient-btn">
+                            <i class="fas fa-download mr-2"></i>
+                            <span data-en="Download CV" data-bn="সিভি ডাউনলোড">Download CV</span>
+                        </a>
+                        <a href="#contact" class="outline-btn">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span data-en="Contact Me" data-bn="যোগাযোগ করুন">Contact Me</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Profile Image -->
+                <div class="lg:w-1/2 flex justify-center animate-fade-in-up animation-delay-500 order-first lg:order-last mb-8 lg:mb-0">
+                    <div class="relative">
+                        <!-- Decorative Ring -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-full animate-spin-slow"></div>
+                        
+                        <!-- Profile Image Container - ADD YOUR PHOTO -->
+                        <div class="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white dark:border-gray-800 shadow-2xl m-1">
+                            <!-- Replace with your photo -->
+                            <img src="images/aigen.jpg" alt="Profile Photo" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/400x400/6366f1/ffffff?text=Your+Photo'">
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Down Indicator - Hidden on small mobile -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce hidden sm:block">
+                <a href="#about" class="text-gray-500 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">
+                    <i class="fas fa-chevron-down text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 2: ABOUT ME
+         - Personal description
+         - Details list
+         - Profile photo
+    ======================================== -->
+    <section id="about" class="py-20 bg-white dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="section-title" data-en="About Me" data-bn="আমার সম্পর্কে">About Me</h2>
+                <p class="section-subtitle" data-en="Get to know me better" data-bn="আমাকে আরও ভালোভাবে জানুন">Get to know me better</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                
+                <!-- Left - Photo with Glassmorphism Card -->
+                <div class="lg:w-1/2 animate-on-scroll">
+                    <div class="glass-card p-4">
+                        <img src="images/Tshirt/myprofile.jpg" alt="About Me Photo" class="rounded-2xl w-full max-w-md mx-auto shadow-lg" onerror="this.src='https://via.placeholder.com/500x600/8b5cf6/ffffff?text=About+Photo'">
+                    </div>
+                </div>
+                
+                <!-- Right - About Content -->
+                <div class="lg:w-1/2 animate-on-scroll animation-delay-300">
+                    <div class="glass-card p-8">
+                        <h3 class="text-2xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent" data-en="Who Am I?" data-bn="আমি কে?">Who Am I?</h3>
+                        
+                        <!-- About Description - EDIT THIS -->
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed" data-en="I am a passionate and dedicated individual who loves technology and continuous learning. I believe in hard work, creativity, and making a positive impact through my work. My journey in web development started with curiosity and has grown into a true passion." data-bn="আমি একজন উৎসাহী এবং নিবেদিত ব্যক্তি যিনি প্রযুক্তি এবং ক্রমাগত শেখাকে ভালোবাসেন। আমি কঠোর পরিশ্রম, সৃজনশীলতা এবং আমার কাজের মাধ্যমে ইতিবাচক প্রভাব তৈরিতে বিশ্বাসী।">
+                            I am a passionate and dedicated individual who loves technology and continuous learning. I believe in hard work, creativity, and making a positive impact through my work. My journey in web development started with curiosity and has grown into a true passion.
+                        </p>
+                        
+                        <!-- Personal Details - EDIT THESE -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="detail-item">
+                                <i class="fas fa-user text-purple-600 mr-3"></i>
+                                <span><strong data-en="Name:" data-bn="নাম:">Name:</strong> <span data-en="Uching Marma" data-bn="উচিং মারমা">Uching Marma</span></span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt text-purple-600 mr-3"></i>
+                                <span><strong data-en="Village:" data-bn="গ্রাম:">Village:</strong> <span data-en="Boidyovita" data-bn="বৈদ্যভিটা">Boidyovita</span></span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-city text-purple-600 mr-3"></i>
+                                <span><strong data-en="District:" data-bn="জেলা:">District:</strong> <span data-en="Bandarban" data-bn="বান্দরবান">Bandarban</span></span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-flag text-purple-600 mr-3"></i>
+                                <span><strong data-en="Country:" data-bn="দেশ:">Country:</strong> <span data-en="Bangladesh" data-bn="বাংলাদেশ">Bangladesh</span></span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-envelope text-purple-600 mr-3"></i>
+                                <span><strong data-en="Email:" data-bn="ইমেইল:">Email:</strong> uchainaimarma@gmail.com</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-phone text-purple-600 mr-3"></i>
+                                <span><strong data-en="Phone:" data-bn="ফোন:">Phone:</strong> <span data-en="+8801865650309" data-bn="+৮৮০১৮৬৫৬৫০৩০৯">+8801865650309</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 3: VILLAGE
+         - Description about village
+         - Image gallery
+    ======================================== -->
+    <section id="village" class="py-20 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="section-title" data-en="My Village" data-bn="আমার গ্রাম">My Village</h2>
+                <p class="section-subtitle" data-en="A glimpse of my hometown" data-bn="আমার জন্মস্থানের একটি ঝলক">A glimpse of my hometown</p>
+            </div>
+            
+            <!-- Village Description Card -->
+            <div class="glass-card p-8 mb-12 max-w-4xl mx-auto animate-on-scroll">
+                <h3 class="text-2xl font-bold mb-4 text-center bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent" data-en="Boidyovita" data-bn="বৈদ্যভিটা">Boidyovita</h3>
+                
+                <!-- Village Description - EDIT THIS -->
+                <p class="text-gray-600 dark:text-gray-400 text-center leading-relaxed" data-en="My village is a beautiful place surrounded by green fields and rivers. The people here are warm and welcoming. It's where I grew up and learned the values of hard work and community. The natural beauty and peaceful environment make it a special place in my heart." data-bn="আমার গ্রাম সবুজ মাঠ এবং নদী দ্বারা বেষ্টিত একটি সুন্দর জায়গা। এখানকার মানুষ উষ্ণ এবং স্বাগত জানায়। এটি সেই জায়গা যেখানে আমি বড় হয়েছি এবং কঠোর পরিশ্রম এবং সম্প্রদায়ের মূল্যবোধ শিখেছি।">
+                    My village is a beautiful place surrounded by green fields and rivers. The people here are warm and welcoming. It's where I grew up and learned the values of hard work and community. The natural beauty and peaceful environment make it a special place in my heart.
+                </p>
+            </div>
+            
+            <!-- Village Image Gallery -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Village Image 1 - ADD YOUR IMAGES -->
+                <div class="village-card animate-on-scroll">
+                    <img src="images/Tshirt/Gemini_Generated_Image_gcypdigcypdigcyp.jpg" alt="Village Scene 1" class="w-full h-48 object-cover" onerror="this.src='https://via.placeholder.com/400x300/10b981/ffffff?text=Village+Image+1'">
+                    <div class="p-4">
+                        <h4 class="font-semibold text-gray-800 dark:text-gray-200" data-en="Green Fields" data-bn="সবুজ মাঠ">Green Fields</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400" data-en="Beautiful paddy fields during monsoon" data-bn="বর্ষাকালে সুন্দর ধানের ক্ষেত">Beautiful paddy fields during monsoon</p>
+                    </div>
+                </div>
+                
+                <!-- Village Image 2 -->
+                <div class="village-card animate-on-scroll animation-delay-200">
+                    <img src="images/Tshirt/Gemini_Generated_Image_gmsq89gmsq89gmsq.jpg" alt="Village Scene 2" class="w-full h-48 object-cover" onerror="this.src='https://via.placeholder.com/400x300/3b82f6/ffffff?text=Village+Image+2'">
+                    <div class="p-4">
+                        <h4 class="font-semibold text-gray-800 dark:text-gray-200" data-en="River View" data-bn="নদীর দৃশ্য">River View</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400" data-en="The peaceful river near our village" data-bn="আমাদের গ্রামের কাছে শান্তিপূর্ণ নদী">The peaceful river near our village</p>
+                    </div>
+                </div>
+                
+                <!-- Village Image 3 -->
+                <div class="village-card animate-on-scroll animation-delay-400">
+                    <img src="images/Tshirt/Gemini_Generated_Image_hcrj7rhcrj7rhcrj.jpg" alt="Village Scene 3" class="w-full h-48 object-cover" onerror="this.src='https://via.placeholder.com/400x300/8b5cf6/ffffff?text=Village+Image+3'">
+                    <div class="p-4">
+                        <h4 class="font-semibold text-gray-800 dark:text-gray-200" data-en="Village Life" data-bn="গ্রামের জীবন">Village Life</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400" data-en="Daily life in our lovely village" data-bn="আমাদের প্রিয় গ্রামে দৈনন্দিন জীবন">Daily life in our lovely village</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 4: EDUCATION
+         - Vertical timeline design
+         - Education cards with icons
+    ======================================== -->
+    <section id="education" class="py-20 bg-white dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="section-title" data-en="Education" data-bn="শিক্ষা">Education</h2>
+                <p class="section-subtitle" data-en="My academic journey" data-bn="আমার শিক্ষাগত যাত্রা">My academic journey</p>
+            </div>
+            
+            <!-- Timeline Container -->
+            <div class="relative max-w-3xl mx-auto">
+                
+                <!-- Timeline Line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-blue-600 via-purple-600 to-pink-600 rounded-full"></div>
+                
+                <!-- Education Item 1: Diploma - EDIT THIS -->
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-content ml-auto mr-8 md:mr-auto md:ml-8 lg:ml-auto lg:mr-8">
+                        <div class="timeline-card glass-card p-6">
+                            <div class="flex items-center mb-3">
+                                <div class="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-graduation-cap text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200" data-en="Complete Diploma in Engineering" data-bn="ইঞ্জিনিয়ারিং এ ডিপ্লোমা সম্পন্ন">Complete Diploma in Engineering</h3>
+                                    <p class="text-purple-600 dark:text-purple-400 text-sm" data-en="2026" data-bn="২০২৬">2026</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400" data-en="Currently pursuing Diploma in Computer Technology" data-bn="বর্তমানে কম্পিউটার প্রযুক্তিতে ডিপ্লোমা করছি">Currently pursuing Diploma in Computer Technology</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-500 mt-2" data-en="Mangrove Institute Of Science And Technology" data-bn="ম্যানগ্রোভ ইনস্টিটিউট অফ সায়েন্স অ্যান্ড টেকনোলজি">Mangrove Institute Of Science And Technology</p>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                
+                <!-- Education Item 2: SSC - EDIT THIS -->
+                <div class="timeline-item animate-on-scroll animation-delay-300">
+                    <div class="timeline-content mr-auto ml-8 md:ml-auto md:mr-8 lg:mr-auto lg:ml-8">
+                        <div class="timeline-card glass-card p-6">
+                            <div class="flex items-center mb-3">
+                                <div class="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-school text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200" data-en="SSC" data-bn="এসএসসি">SSC</h3>
+                                    <p class="text-blue-600 dark:text-blue-400 text-sm" data-en="2022" data-bn="২০২২">2022</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400" data-en="Secondary School Certificate - GPA 5.00" data-bn="মাধ্যমিক স্কুল সার্টিফিকেট - জিপিএ ৫.০০">Secondary School Certificate - GPA 5.00</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-500 mt-2" data-en="Quantum Cosmo School And College" data-bn="কোয়ান্টাম কসমো স্কুল অ্যান্ড কলেজ">Quantum Cosmo School And College</p>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                
+                <!-- Education Item 3: JSC - EDIT THIS -->
+                <div class="timeline-item animate-on-scroll animation-delay-600">
+                    <div class="timeline-content ml-auto mr-8 md:mr-auto md:ml-8 lg:ml-auto lg:mr-8">
+                        <div class="timeline-card glass-card p-6">
+                            <div class="flex items-center mb-3">
+                                <div class="w-12 h-12 bg-gradient-to-r from-green-600 to-blue-600 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-book-open text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200" data-en="JSC" data-bn="জেএসসি">JSC</h3>
+                                    <p class="text-green-600 dark:text-green-400 text-sm" data-en="2019" data-bn="২০১৯">2019</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400" data-en="Junior School Certificate - GPA 3.36" data-bn="জুনিয়র স্কুল সার্টিফিকেট - জিপিএ ৩.৩৬">Junior School Certificate - GPA 3.36</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-500 mt-2" data-en="Holy Child Public School" data-bn="হলি চাইল্ড পাবলিক স্কুল">Holy Child Public School</p>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 5: SKILLS
+         - Animated progress bars
+         - Hover effects
+    ======================================== -->
+    <section id="skills" class="py-20 bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="section-title" data-en="My Skills" data-bn="আমার দক্ষতা">My Skills</h2>
+                <p class="section-subtitle" data-en="Technologies I work with" data-bn="যে প্রযুক্তিগুলোতে আমি কাজ করি">Technologies I work with</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Skills Column 1 -->
+                <div class="space-y-6">
+                    
+                    <!-- Skill: HTML - EDIT PERCENTAGE -->
+                    <div class="skill-item glass-card p-6 animate-on-scroll">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex items-center">
+                                <i class="fab fa-html5 text-orange-500 text-2xl mr-3"></i>
+                                <span class="font-semibold text-gray-800 dark:text-gray-200">HTML5</span>
+                            </div>
+                            <span class="text-purple-600 dark:text-purple-400 font-bold">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="90" style="--progress-color: linear-gradient(90deg, #f97316, #ea580c)"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skill: CSS -->
+                    <div class="skill-item glass-card p-6 animate-on-scroll animation-delay-100">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex items-center">
+                                <i class="fab fa-css3-alt text-blue-500 text-2xl mr-3"></i>
+                                <span class="font-semibold text-gray-800 dark:text-gray-200">CSS3</span>
+                            </div>
+                            <span class="text-purple-600 dark:text-purple-400 font-bold">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="85" style="--progress-color: linear-gradient(90deg, #3b82f6, #1d4ed8)"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skill: Tailwind CSS -->
+                    <div class="skill-item glass-card p-6 animate-on-scroll animation-delay-200">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex items-center">
+                                <i class="fab fa-css3 text-cyan-500 text-2xl mr-3"></i>
+                                <span class="font-semibold text-gray-800 dark:text-gray-200">Tailwind CSS</span>
+                            </div>
+                            <span class="text-purple-600 dark:text-purple-400 font-bold">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="80" style="--progress-color: linear-gradient(90deg, #06b6d4, #0891b2)"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Skills Column 2 -->
+                <div class="space-y-6">
+                    
+                    <!-- Skill: JavaScript -->
+                    <div class="skill-item glass-card p-6 animate-on-scroll animation-delay-300">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex items-center">
+                                <i class="fab fa-js-square text-yellow-500 text-2xl mr-3"></i>
+                                <span class="font-semibold text-gray-800 dark:text-gray-200">JavaScript</span>
+                            </div>
+                            <span class="text-purple-600 dark:text-purple-400 font-bold">65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="65" style="--progress-color: linear-gradient(90deg, #eab308, #ca8a04)"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skill: Git/GitHub -->
+                    <div class="skill-item glass-card p-6 animate-on-scroll animation-delay-400">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex items-center">
+                                <i class="fab fa-git-alt text-red-500 text-2xl mr-3"></i>
+                                <span class="font-semibold text-gray-800 dark:text-gray-200">Git / GitHub</span>
+                            </div>
+                            <span class="text-purple-600 dark:text-purple-400 font-bold">50%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="50" style="--progress-color: linear-gradient(90deg, #ef4444, #dc2626)"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skill: React (Example of additional skill) -->
+                    <div class="skill-item glass-card p-6 animate-on-scroll animation-delay-500">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex items-center">
+                                <i class="fab fa-react text-cyan-400 text-2xl mr-3"></i>
+                                <span class="font-semibold text-gray-800 dark:text-gray-200">React</span>
+                            </div>
+                            <span class="text-purple-600 dark:text-purple-400 font-bold">30%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="30" style="--progress-color: linear-gradient(90deg, #22d3ee, #06b6d4)"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 6: PROJECTS
+         - Grid layout with project cards
+         - Hover animations
+    ======================================== -->
+    <section id="projects" class="py-20 bg-white dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="section-title" data-en="My Projects" data-bn="আমার প্রকল্প">My Projects</h2>
+                <p class="section-subtitle" data-en="Some of my recent work" data-bn="আমার কিছু সাম্প্রতিক কাজ">Some of my recent work</p>
+            </div>
+            
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 - EDIT THIS -->
+                <div class="project-card animate-on-scroll">
+                    <div class="project-image">
+                        <img src="images/Tshirt/uchain.png" alt="Project 1" class="w-full h-48 object-cover" onerror="this.src='https://via.placeholder.com/400x300/6366f1/ffffff?text=Project+1'">
+                        <div class="project-overlay">
+                            <a href="#" target="_blank" class="project-btn">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" target="_blank" class="project-btn">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-2" data-en="Portfolio Website" data-bn="পোর্টফোলিও ওয়েবসাইট">Portfolio Website</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-en="A personal portfolio website built with HTML, CSS, and JavaScript." data-bn="HTML, CSS, এবং JavaScript দিয়ে তৈরি একটি ব্যক্তিগত পোর্টফোলিও ওয়েবসাইট।">A personal portfolio website built with HTML, CSS, and JavaScript.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 - EDIT THIS -->
+                <div class="project-card animate-on-scroll animation-delay-200">
+                    <div class="project-image">
+                        <img src="images/Tshirt/frontpart.jpg" alt="Project 2" class="w-full h-48 object-cover" onerror="this.src='https://via.placeholder.com/400x300/8b5cf6/ffffff?text=Project+2'">
+                        <div class="project-overlay">
+                            <a href="#" target="_blank" class="project-btn">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" target="_blank" class="project-btn">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-2" data-en="Weather App" data-bn="আবহাওয়া অ্যাপ">Weather App</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-en="A weather application using API to fetch real-time weather data." data-bn="রিয়েল-টাইম আবহাওয়া ডেটা আনতে API ব্যবহার করে একটি আবহাওয়া অ্যাপ্লিকেশন।">A weather application using API to fetch real-time weather data.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">API</span>
+                            <span class="tech-tag">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 - EDIT THIS -->
+                <div class="project-card animate-on-scroll animation-delay-400">
+                    <div class="project-image">
+                        <img src="images/Tshirt/backpart.jpg" alt="Project 3" class="w-full h-48 object-cover" onerror="this.src='https://via.placeholder.com/400x300/ec4899/ffffff?text=Project+3'">
+                        <div class="project-overlay">
+                            <a href="#" target="_blank" class="project-btn">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" target="_blank" class="project-btn">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-2" data-en="Todo App" data-bn="টুডু অ্যাপ">Todo App</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-en="A task management app with local storage functionality." data-bn="লোকাল স্টোরেজ ফাংশনালিটি সহ একটি টাস্ক ম্যানেজমেন্ট অ্যাপ।">A task management app with local storage functionality.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 - EDIT THIS -->
+                <div class="project-card animate-on-scroll">
+                    <div class="project-image">
+                        <img src="images/Tshirt/IMG-20251210-WA0003~2.jpg" alt="Project 4" class="w-full h-48 object-cover" onerror="this.src='https://via.placeholder.com/400x300/14b8a6/ffffff?text=Project+4'">
+                        <div class="project-overlay">
+                            <a href="#" target="_blank" class="project-btn">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" target="_blank" class="project-btn">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-2">Calculator</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-en="A beautiful calculator with basic arithmetic operations." data-bn="মৌলিক গাণিতিক অপারেশন সহ একটি সুন্দর ক্যালকুলেটর।">A beautiful calculator with basic arithmetic operations.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 - EDIT THIS -->
+                <div class="project-card animate-on-scroll animation-delay-200">
+                    <div class="project-image">
+                        <img src="images/Tshirt/uchain qrcode.jpg" alt="Project 5" class="w-full h-48 object-cover" onerror="this.src='https://via.placeholder.com/400x300/f59e0b/ffffff?text=Project+5'">
+                        <div class="project-overlay">
+                            <a href="#" target="_blank" class="project-btn">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" target="_blank" class="project-btn">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-2" data-en="Landing Page" data-bn="ল্যান্ডিং পেজ">Landing Page</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-en="A modern responsive landing page for a fictional company." data-bn="একটি কাল্পনিক কোম্পানির জন্য একটি আধুনিক রেসপন্সিভ ল্যান্ডিং পেজ।">A modern responsive landing page for a fictional company.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">Tailwind</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 - EDIT THIS -->
+                <div class="project-card animate-on-scroll animation-delay-400">
+                    <div class="project-image">
+                        <img src="images/mee/Gemini_Generated_Image_jannnnjannnnjann.jpg" alt="Project 6" class="w-full h-48 object-cover" onerror="this.src='https://via.placeholder.com/400x300/ef4444/ffffff?text=Project+6'">
+                        <div class="project-overlay">
+                            <a href="#" target="_blank" class="project-btn">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" target="_blank" class="project-btn">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-2" data-en="Quiz App" data-bn="কুইজ অ্যাপ">Quiz App</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-en="An interactive quiz application with score tracking." data-bn="স্কোর ট্র্যাকিং সহ একটি ইন্টারেক্টিভ কুইজ অ্যাপ্লিকেশন।">An interactive quiz application with score tracking.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 7: HOBBIES
+         - Icons with cards
+         - Hover animations
+    ======================================== -->
+    <section id="hobbies" class="py-20 bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="section-title" data-en="My Hobbies" data-bn="আমার শখ">My Hobbies</h2>
+                <p class="section-subtitle" data-en="Things I enjoy doing" data-bn="যা করতে আমি উপভোগ করি">Things I enjoy doing</p>
+            </div>
+            
+            <!-- Hobbies Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                
+                <!-- Hobby 1: Coding - EDIT THIS -->
+                <div class="hobby-card animate-on-scroll">
+                    <div class="hobby-icon bg-gradient-to-br from-blue-500 to-purple-600">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mt-4" data-en="Coding" data-bn="কোডিং">Coding</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-en="Building cool stuff" data-bn="দারুণ জিনিস বানানো">Building cool stuff</p>
+                </div>
+                
+                <!-- Hobby 2: Learning -->
+                <div class="hobby-card animate-on-scroll animation-delay-100">
+                    <div class="hobby-icon bg-gradient-to-br from-purple-500 to-pink-600">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mt-4" data-en="Learning Tech" data-bn="প্রযুক্তি শেখা">Learning Tech</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-en="Always exploring" data-bn="সবসময় অন্বেষণ">Always exploring</p>
+                </div>
+                
+                <!-- Hobby 3: Reading -->
+                <div class="hobby-card animate-on-scroll animation-delay-200">
+                    <div class="hobby-icon bg-gradient-to-br from-green-500 to-teal-600">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mt-4" data-en="Reading" data-bn="পড়া">Reading</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-en="Knowledge is power" data-bn="জ্ঞানই শক্তি">Knowledge is power</p>
+                </div>
+                
+                <!-- Hobby 4: Traveling -->
+                <div class="hobby-card animate-on-scroll animation-delay-300">
+                    <div class="hobby-icon bg-gradient-to-br from-orange-500 to-red-600">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mt-4" data-en="Traveling" data-bn="ভ্রমণ">Traveling</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-en="Exploring places" data-bn="জায়গা অন্বেষণ">Exploring places</p>
+                </div>
+                
+                <!-- Hobby 5: Gaming -->
+                <div class="hobby-card animate-on-scroll animation-delay-400">
+                    <div class="hobby-icon bg-gradient-to-br from-red-500 to-pink-600">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mt-4" data-en="Gaming" data-bn="গেমিং">Gaming</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-en="Casual gaming" data-bn="ক্যাজুয়াল গেমিং">Casual gaming</p>
+                </div>
+                
+                <!-- Hobby 6: Music -->
+                <div class="hobby-card animate-on-scroll animation-delay-500">
+                    <div class="hobby-icon bg-gradient-to-br from-cyan-500 to-blue-600">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mt-4" data-en="Music" data-bn="সঙ্গীত">Music</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-en="Listening to songs" data-bn="গান শোনা">Listening to songs</p>
+                </div>
+                
+                <!-- Hobby 7: Photography -->
+                <div class="hobby-card animate-on-scroll animation-delay-600">
+                    <div class="hobby-icon bg-gradient-to-br from-yellow-500 to-orange-600">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mt-4" data-en="Photography" data-bn="ফটোগ্রাফি">Photography</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-en="Capturing moments" data-bn="মুহূর্ত ধরে রাখা">Capturing moments</p>
+                </div>
+                
+                <!-- Hobby 8: Movies -->
+                <div class="hobby-card animate-on-scroll animation-delay-700">
+                    <div class="hobby-icon bg-gradient-to-br from-indigo-500 to-purple-600">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mt-4" data-en="Movies" data-bn="সিনেমা">Movies</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-en="Watching films" data-bn="ছবি দেখা">Watching films</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION: GALLERY / MEMORIES
+         - Photo gallery with lightbox
+         - Beautiful memories collection
+    ======================================== -->
+    <section id="gallery" class="py-20 bg-gradient-to-br from-rose-50 via-purple-50 to-indigo-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="section-title" data-en="My Gallery" data-bn="আমার গ্যালারি">My Gallery</h2>
+                <p class="section-subtitle" data-en="Precious memories captured in frames" data-bn="ফ্রেমে বন্দী মূল্যবান স্মৃতি">Precious memories captured in frames</p>
+            </div>
+            
+            <!-- Gallery Introduction -->
+            <div class="glass-card p-6 md:p-8 mb-12 max-w-3xl mx-auto text-center animate-on-scroll">
+                <i class="fas fa-camera-retro text-4xl text-purple-600 dark:text-purple-400 mb-4"></i>
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed" data-en="Every photo tells a story. Here are some precious moments from my life journey - memories that I hold close to my heart. These pictures remind me of beautiful times, wonderful people, and amazing experiences." data-bn="প্রতিটি ছবি একটি গল্প বলে। এখানে আমার জীবন যাত্রার কিছু মূল্যবান মুহূর্ত রয়েছে - যে স্মৃতিগুলো আমি হৃদয়ের কাছে রাখি। এই ছবিগুলো আমাকে সুন্দর সময়, অসাধারণ মানুষ এবং আশ্চর্যজনক অভিজ্ঞতার কথা মনে করিয়ে দেয়।">
+                    Every photo tells a story. Here are some precious moments from my life journey - memories that I hold close to my heart. These pictures remind me of beautiful times, wonderful people, and amazing experiences.
+                </p>
+            </div>
+            
+            <!-- Gallery Grid - Masonry Style -->
+            <div class="gallery-grid">
+                
+                <!-- Gallery Item 1 - ADD YOUR PHOTOS -->
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(this)">
+                    <img src="images/create/ChatGPT Image Feb 27, 2026, 12_17_08 AM.jpg" alt="Memory 1" onerror="this.src='https://via.placeholder.com/400x500/ec4899/ffffff?text=Memory+1'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4 data-en="Apply ChatGpt Prompt" data-bn="ChatGpt প্রম্পট প্রয়োগ">Apply ChatGpt Prompt</h4>
+                            <p data-en="Intrusting Featurs" data-bn="আকর্ষণীয় ফিচার">Intrusting Featurs</p>
+                        </div>
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item animate-on-scroll animation-delay-100" onclick="openLightbox(this)">
+                    <img src="images/mee/WhatsApp Image 2026-01-31 at 1.56.40 PM.jpeg" alt="Memory 2" onerror="this.src='https://via.placeholder.com/400x300/8b5cf6/ffffff?text=Memory+2'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4 data-en="With Friends" data-bn="বন্ধুদের সাথে">With Friends</h4>
+                            <p data-en="Good times together" data-bn="একসাথে ভালো সময়">Good times together</p>
+                        </div>
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item animate-on-scroll animation-delay-200" onclick="openLightbox(this)">
+                    <img src="images/mee/WhatsApp Image 2026-01-31 at 1.56.43 PM.jpeg" alt="Memory 3" onerror="this.src='https://via.placeholder.com/400x450/3b82f6/ffffff?text=Memory+3'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4 data-en="Family Time" data-bn="পরিবারের সাথে">Family Time</h4>
+                            <p data-en="Blessed moments" data-bn="আশীর্বাদপূর্ণ মুহূর্ত">Blessed moments</p>
+                        </div>
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item animate-on-scroll animation-delay-300" onclick="openLightbox(this)">
+                    <img src="images/mee/WhatsApp Image 2026-01-31 at 1.56.41 PM.jpeg" alt="Memory 4" onerror="this.src='https://via.placeholder.com/400x350/10b981/ffffff?text=Memory+4'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4 data-en="Adventure" data-bn="অ্যাডভেঞ্চার">Adventure</h4>
+                            <p data-en="Exploring new places" data-bn="নতুন জায়গা অন্বেষণ">Exploring new places</p>
+                        </div>
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item animate-on-scroll animation-delay-400" onclick="openLightbox(this)">
+                    <img src="images/mee/WhatsApp Image 2026-01-31 at 1.56.41 PM (1).jpeg" alt="Memory 5" onerror="this.src='https://via.placeholder.com/400x400/f59e0b/ffffff?text=Memory+5'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4 data-en="Celebration" data-bn="উদযাপন">Celebration</h4>
+                            <p data-en="Happy moments" data-bn="সুখের মুহূর্ত">Happy moments</p>
+                        </div>
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item animate-on-scroll animation-delay-500" onclick="openLightbox(this)">
+                    <img src="images/mee/WhatsApp Image 2026-01-31 at 1.56.42 PM.jpeg" alt="Memory 6" onerror="this.src='https://via.placeholder.com/400x500/ef4444/ffffff?text=Memory+6'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4 data-en="Nature" data-bn="প্রকৃতি">Nature</h4>
+                            <p data-en="Beautiful scenery" data-bn="সুন্দর দৃশ্য">Beautiful scenery</p>
+                        </div>
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item animate-on-scroll animation-delay-600" onclick="openLightbox(this)">
+                    <img src="images/create/aigen.jpg" alt="Memory 7" onerror="this.src='https://via.placeholder.com/400x320/6366f1/ffffff?text=Memory+7'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4 data-en="Achievement" data-bn="অর্জন">Achievement</h4>
+                            <p data-en="Proud moment" data-bn="গর্বের মুহূর্ত">Proud moment</p>
+                        </div>
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 8 -->
+                <div class="gallery-item animate-on-scroll animation-delay-700" onclick="openLightbox(this)">
+                    <img src="images/mee/WhatsApp Image 2026-01-31 at 1.56.43 PM (1).jpeg" alt="Memory 8" onerror="this.src='https://via.placeholder.com/400x380/14b8a6/ffffff?text=Memory+8'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4 data-en="Sunset View" data-bn="সূর্যাস্তের দৃশ্য">Sunset View</h4>
+                            <p data-en="Peaceful evening" data-bn="শান্তিপূর্ণ সন্ধ্যা">Peaceful evening</p>
+                        </div>
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                      <div class="gallery-item animate-on-scroll animation-delay-700" onclick="openLightbox(this)">
+                    <img src="images/create/gpt.jpg" alt="Memory 8" onerror="this.src='https://via.placeholder.com/400x380/14b8a6/ffffff?text=Memory+8'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4 data-en="Wite Ai" data-bn="AI এর সাথে">Wite Ai</h4>
+                            <p data-en="Just Using AI" data-bn="শুধু AI ব্যবহার করে">Just Using AI</p>
+                        </div>
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Memory Quote -->
+            <div class="text-center mt-12 animate-on-scroll">
+                <blockquote class="text-xl md:text-2xl italic text-gray-600 dark:text-gray-400">
+                    <i class="fas fa-quote-left text-purple-400 mr-2"></i>
+                    <span data-en="Memories are the treasures that we keep locked deep within the storehouse of our souls." data-bn="স্মৃতি হলো সেই ধন যা আমরা আমাদের আত্মার গভীরে লুকিয়ে রাখি।">Memories are the treasures that we keep locked deep within the storehouse of our souls.</span>
+                    <i class="fas fa-quote-right text-purple-400 ml-2"></i>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Lightbox Modal for Gallery -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-nav lightbox-prev" onclick="event.stopPropagation(); changeSlide(-1)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Gallery Image">
+            <div class="lightbox-caption">
+                <h4 id="lightbox-title"></h4>
+                <p id="lightbox-desc"></p>
+            </div>
+        </div>
+        <button class="lightbox-nav lightbox-next" onclick="event.stopPropagation(); changeSlide(1)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- ========================================
+         SECTION 8: LANGUAGES
+         - Progress bars for language proficiency
+         - Badges
+    ======================================== -->
+    <section id="languages" class="py-20 bg-white dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="section-title" data-en="Languages" data-bn="ভাষা">Languages</h2>
+                <p class="section-subtitle" data-en="Languages I speak" data-bn="যে ভাষাগুলো আমি বলি">Languages I speak</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto space-y-8">
+                
+                <!-- Language 1: Bangla - EDIT THIS -->
+                <div class="language-card glass-card p-6 animate-on-scroll">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-r from-green-500 to-red-500 flex items-center justify-center mr-4">
+                                <span class="text-white font-bold text-lg">বা</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-200" data-en="Bangla (Bengali)" data-bn="বাংলা">Bangla (Bengali)</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400" data-en="Native Language" data-bn="মাতৃভাষা">Native Language</p>
+                            </div>
+                        </div>
+                        <span class="language-badge bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300" data-en="Native" data-bn="স্থানীয়">Native</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="100" style="--progress-color: linear-gradient(90deg, #22c55e, #ef4444)"></div>
+                    </div>
+                </div>
+                
+                <!-- Language 2: English - EDIT THIS -->
+                <div class="language-card glass-card p-6 animate-on-scroll animation-delay-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-red-500 flex items-center justify-center mr-4">
+                                <span class="text-white font-bold text-lg">EN</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-200" data-en="English" data-bn="ইংরেজি">English</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400" data-en="Professional Working" data-bn="পেশাদার কাজ">Professional Working</p>
+                            </div>
+                        </div>
+                        <span class="language-badge bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300" data-en="Intermediate" data-bn="মধ্যবর্তী">Intermediate</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="75" style="--progress-color: linear-gradient(90deg, #3b82f6, #ef4444)"></div>
+                    </div>
+                </div>
+                
+                <!-- Language 3: Hindi (Optional) - EDIT OR REMOVE -->
+                <div class="language-card glass-card p-6 animate-on-scroll animation-delay-400">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-r from-orange-500 to-green-500 flex items-center justify-center mr-4">
+                                <span class="text-white font-bold text-lg">हि</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-200" data-en="Hindi" data-bn="হিন্দি">Hindi</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400" data-en="Basic Understanding" data-bn="মৌলিক বোঝাপড়া">Basic Understanding</p>
+                            </div>
+                        </div>
+                        <span class="language-badge bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-300" data-en="Basic" data-bn="মৌলিক">Basic</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="40" style="--progress-color: linear-gradient(90deg, #f97316, #22c55e)"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 9: CONTACT
+         - Contact form
+         - Social links
+    ======================================== -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="section-title" data-en="Contact Me" data-bn="যোগাযোগ করুন">Contact Me</h2>
+                <p class="section-subtitle" data-en="Let's work together" data-bn="আসুন একসাথে কাজ করি">Let's work together</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                
+                <!-- Left - Contact Form -->
+                <div class="lg:w-1/2 animate-on-scroll">
+                    <div class="glass-card p-8">
+                        <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent" data-en="Send a Message" data-bn="একটি বার্তা পাঠান">Send a Message</h3>
+                        
+                        <form id="contactForm" class="space-y-6">
+                            <!-- Name Input -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" data-en="Your Name" data-bn="আপনার নাম">Your Name</label>
+                                <input type="text" name="name" required class="contact-input" placeholder="Kuddus">
+                            </div>
+                            
+                            <!-- Email Input -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" data-en="Your Email" data-bn="আপনার ইমেইল">Your Email</label>
+                                <input type="email" name="email" required class="contact-input" placeholder="kuddus@example.com">
+                            </div>
+                            
+                            <!-- Message Input -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" data-en="Your Message" data-bn="আপনার বার্তা">Your Message</label>
+                                <textarea name="message" rows="5" required class="contact-input resize-none" placeholder="Write your message here..."></textarea>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <button type="submit" class="gradient-btn w-full">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                <span data-en="Send Message" data-bn="বার্তা পাঠান">Send Message</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Right - Contact Info & Social Links -->
+                <div class="lg:w-1/2 animate-on-scroll animation-delay-300">
+                    <div class="glass-card p-8 h-full">
+                        <h3 class="text-2xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent" data-en="Get In Touch" data-bn="যোগাযোগে থাকুন">Get In Touch</h3>
+                        
+                        <!-- Contact Info -->
+                        <div class="space-y-6 mb-8">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400" data-en="Email" data-bn="ইমেইল">Email</p>
+                                    <p class="font-medium text-gray-800 dark:text-gray-200">uchainaimarma@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400" data-en="Phone" data-bn="ফোন">Phone</p>
+                                    <p class="font-medium text-gray-800 dark:text-gray-200">+880 186565-0309</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gradient-to-r from-pink-600 to-red-600 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400" data-en="Location" data-bn="অবস্থান">Location</p>
+                                    <p class="font-medium text-gray-800 dark:text-gray-200" data-en="Bandarban, Bangladesh" data-bn="বান্দরবান, বাংলাদেশ">Bandarban, Bangladesh</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Links -->
+                        <div>
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-4" data-en="Follow Me" data-bn="আমাকে অনুসরণ করুন">Follow Me</h4>
+                            <div class="flex space-x-4">
+                                <!-- EDIT SOCIAL LINKS -->
+                                <a href="https://facebook.com" target="_blank" class="social-link bg-blue-600 hover:bg-blue-700">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="https://github.com" target="_blank" class="social-link bg-gray-800 hover:bg-gray-900">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="https://linkedin.com" target="_blank" class="social-link bg-blue-700 hover:bg-blue-800">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="https://twitter.com" target="_blank" class="social-link bg-sky-500 hover:bg-sky-600">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="https://instagram.com" target="_blank" class="social-link bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FOOTER
+         - Copyright
+         - Social icons
+         - Back to top button
+    ======================================== -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                
+                <!-- Copyright -->
+                <div class="text-center md:text-left mb-6 md:mb-0">
+                    <a href="#home" class="text-2xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        Portfolio
+                    </a>
+                    <p class="text-gray-400 mt-2 text-sm">
+                        © <span id="currentYear"></span> <span data-en="All Rights Reserved" data-bn="সর্বস্বত্ব সংরক্ষিত">All Rights Reserved</span> | <span data-en="Made with" data-bn="তৈরি করা হয়েছে">Made with</span> <i class="fas fa-heart text-red-500"></i> <span data-en="by" data-bn="দ্বারা">by</span> <span data-en="Uching Marma" data-bn="উচিং মারমা">Uching Marma</span>
+                    </p>
+                </div>
+                
+                <!-- Footer Social Links -->
+                <div class="flex space-x-4">
+                    <a href="https://facebook.com" target="_blank" class="footer-social-link">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://github.com" target="_blank" class="footer-social-link">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="footer-social-link">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" class="footer-social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-500 text-sm" data-en="Designed & Built with Tailwind CSS" data-bn="Tailwind CSS দিয়ে ডিজাইন ও নির্মিত">Designed & Built with Tailwind CSS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         BACK TO TOP BUTTON
+         - Fixed position
+         - Appears when scrolling
+    ======================================== -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:scale-110 hover:shadow-xl z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ========================================
+         MOBILE BOTTOM SOCIAL BAR
+         - Only visible on mobile devices
+         - Quick access to social links & contact
+    ======================================== -->
+    <div class="mobile-social-bar">
+        <a href="#home">
+            <i class="fas fa-home"></i>
+            <span data-en="Home" data-bn="হোম">Home</span>
+        </a>
+        <a href="#about">
+            <i class="fas fa-user"></i>
+            <span data-en="About" data-bn="সম্পর্কে">About</span>
+        </a>
+        <a href="#gallery">
+            <i class="fas fa-images"></i>
+            <span data-en="Gallery" data-bn="গ্যালারি">Gallery</span>
+        </a>
+        <a href="#projects">
+            <i class="fas fa-code"></i>
+            <span data-en="Projects" data-bn="প্রকল্প">Projects</span>
+        </a>
+        <a href="#contact">
+            <i class="fas fa-envelope"></i>
+            <span data-en="Contact" data-bn="যোগাযোগ">Contact</span>
+        </a>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
